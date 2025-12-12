@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data:/app/data
+      - ../models:/app/models
+      - ../results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: uvicorn src.app:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - signature-network
+
+networks:
+  signature-network:
+    driver: bridge

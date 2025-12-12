@@ -1,0 +1,5 @@
+{
+  "optimal_threshold": 0.55,
+  "roc_auc": 0.85,
+  "description": "Distance threshold - distances below this indicate same person. Balanced to allow natural handwriting variations while still catching forgeries."
+}
